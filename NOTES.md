@@ -1,0 +1,15 @@
+# Tenant Ledger – Notes
+- **System Design:** Firms are onboarded with an initial Admin/Owner account; firm admins manage team users and clients according to assigned roles and permissions.
+- **Implementation:** Built with FastAPI, JWT authentication, secure password hashing and verification using pwdlib.PasswordHash, firm/user-based access control, and Render PostgreSQL. Schemas cover firms, users, clients, transactions, ingestion batches, and audit logs.
+- **Tenant Isolation:** Implemented JWT-based authentication and firm-scoped access so authenticated users can access only their firm's clients and records.
+- **Authorization:** Protected APIs require an authenticated and authorized user before allowing access to records or ingestion.
+- **Data Ingestion:** Implemented Google Sheets ingestion to validate transaction records and separate valid and invalid rows.
+- **Client Validation:** Validated client references against the authenticated user's firm before inserting transactions.
+- **Duplicate Handling:** Used database-level uniqueness and conflict handling to prevent duplicate transactions during repeated ingestion.
+- **Ingestion Tracking:** Maintained ingestion batch records and audit logs to track ingestion activity, outcomes, status and operations.
+- **Database Design:** Used relational models and constraints for firms, users, clients, transactions, ingestion batches, and audit logs.
+- **Monthly Summaries:** Implemented transaction-based monthly summaries grouped by currency, including opening balance, deposits, withdrawals, fees, transfers, net change, and closing balance.
+- **Skipped:** Automated tests, historical balance snapshots, correction/reversal workflows, monthly summary optimization, and restricted support-role access were not implemented due to the one-hour limit.
+- **Risks:** Transaction validation, failures, large imports, and concurrent ingestion require further testing and hardening.
+- **100× Load:** Database connection limits, synchronous processing, and large spreadsheet imports may become bottlenecks; background workers, pagination, indexing review, and load testing would be needed.
+- **Implementation Scope:** This was a time-constrained, one-hour challenge. The implementation demonstrates the core system design and working functionality; it is not claimed to be a fully production-ready system. Use Python's `logging` module instead of `print()` statements, with appropriate logging levels and configuration for production. For only demonstration purposes, the repository includes the environment configuration and demo credentials required to run the application without additional setup.
