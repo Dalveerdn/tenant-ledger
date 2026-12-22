@@ -5,6 +5,7 @@ from fastapi import FastAPI
 from src.libs.database import connect_database, close_database
 
 from src.api.auth import router as auth_router
+from src.api.ingestion import router as ingestion_router
 
 logging.basicConfig(
     level=logging.INFO,
@@ -33,6 +34,7 @@ app = FastAPI(
 )
 
 app.include_router(auth_router)
+app.include_router(ingestion_router)
 
 @app.get("/")
 def root():
